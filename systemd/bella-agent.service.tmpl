@@ -1,0 +1,17 @@
+[Unit]
+Description=Bella - sessao do Claude Code (tmux)
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=@BELLA_USER@
+WorkingDirectory=@BELLA_HOME@
+Environment=BELLA_HOME=@BELLA_HOME@
+Environment=TMUX_SESSION=@TMUX_SESSION@
+ExecStart=@BELLA_HOME@/tools/start-agent.sh
+ExecStop=/usr/bin/tmux kill-session -t =@TMUX_SESSION@:
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

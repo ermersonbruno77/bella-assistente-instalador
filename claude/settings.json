@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {"hooks": [{"type": "command", "command": "@BELLA_HOME@/tools/hooks/progresso.py", "timeout": 5, "suppressOutput": true}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "@BELLA_HOME@/tools/hooks/verifica_outbox_telegram.py", "timeout": 10}]},
+      {"hooks": [{"type": "command", "command": "@BELLA_HOME@/tools/hooks/marca_ocioso.py", "timeout": 5, "suppressOutput": true}]}
+    ]
+  }
+}

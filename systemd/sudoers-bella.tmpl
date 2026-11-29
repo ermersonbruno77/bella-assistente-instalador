@@ -1,0 +1,2 @@
+# Permite ao usuario do servico reiniciar SO as unidades da Bella (healthcheck e vigia). Nada mais.
+@BELLA_USER@ ALL=(root) NOPASSWD: /usr/bin/systemctl restart bella-bot, /usr/bin/systemctl restart bella-memory, /usr/bin/systemctl restart bella-agent, /usr/bin/systemctl restart bella-tarefas, /usr/bin/systemctl restart bella-vigia

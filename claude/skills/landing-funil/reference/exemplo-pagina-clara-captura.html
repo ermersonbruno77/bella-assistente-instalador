@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titulo da pagina de captura (exemplo)</title>
+<meta name="description" content="Descricao curta (exemplo).">
+<!-- Fontes: Inter Tight (400-900, italico 500), Inter (300-500), Playfair Display (italico 500/600),
+     JetBrains Mono (400/500). Carregar antes do base.css, pelo servico de fontes de sua preferencia. -->
+<link rel="stylesheet" href="base.css">
+</head>
+<body>  <!-- pos-compra: <body class="theme-dark"> -->
+<div class="wrap">
+  <div class="rail left"><span>sua marca &middot; 2026 (exemplo)</span></div>
+  <div class="rail right"><span>Funil &middot; exemplo</span></div>
+
+  <header class="topbar"><div class="container">
+    <span class="brand"><span class="o">&Oslash;</span> Marca</span>
+    <span class="topbar-title">titulo curto da pagina (exemplo)</span>
+  </div></header>
+
+  <main id="top">
+    <section id="topo"><div class="container"><div class="topo-stack">
+      <div class="reveal topo-copy"><h1 class="display">Titulo com ponto coral<span class="dot">.</span></h1></div>
+      <figure class="media-frame reveal" style="max-width:860px;margin:0 auto;">
+        <video class="lazyvid" muted loop playsinline preload="none" poster="poster.webp" data-src="video.mp4"></video>
+      </figure>
+      <div class="reveal topo-copy"><p class="lead muted">Subtitulo com <strong class="hl-money">numero em destaque (exemplo)</strong>.</p></div>
+      <div class="form-card reveal">
+        <h3 class="sub" style="margin:0 0 14px;">Libere o video agora<span class="dot">.</span></h3>
+        <form id="lead-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="f-nome">Nome</label><input class="diag-input" id="f-nome" name="nome" type="text" required placeholder="Seu nome"></div>
+            <div class="form-field"><label for="f-email">E-mail</label><input class="diag-input" id="f-email" name="email" type="email" required placeholder="seu e-mail"></div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;margin-top:18px;">Quero acessar</button>
+          <p class="form-note">Gratis. Leva 2 minutos.</p>
+        </form>
+      </div>
+    </div></div></section>
+
+    <section class="tight"><div class="container">
+      <div class="sec-rule"><span class="rom">&#9733;</span><span>Para quem e</span><span>VOL. 01</span></div>
+      <div class="grid-3">
+        <div class="card reveal"><div class="crow"><span class="cnum">01</span><span class="ctag">Atende</span></div><h4>Beneficio um (exemplo)</h4><p>Descricao curta do beneficio.</p><span class="arr">&rarr;</span></div>
+        <div class="card reveal"><div class="crow"><span class="cnum">02</span><span class="ctag">Organiza</span></div><h4>Beneficio dois (exemplo)</h4><p>Descricao curta do beneficio.</p><span class="arr">&rarr;</span></div>
+        <div class="card reveal"><div class="crow"><span class="cnum">03</span><span class="ctag">Entrega</span></div><h4>Beneficio tres (exemplo)</h4><p>Descricao curta do beneficio.</p><span class="arr">&rarr;</span></div>
+      </div>
+    </div></section>
+
+    <section class="tight"><div class="container">
+      <div class="finalcta reveal">
+        <p class="eyebrow">Comece hoje</p>
+        <h2>Chamada final da pagina (exemplo)</h2>
+        <p class="lead">Acesso imediato. Pagamento unico (exemplo).</p>
+        <div class="actions"><a class="btn btn-checkout" href="#" data-checkout="pendente" onclick="return false;">Quero entrar <span class="arrow">&rarr;</span></a></div>
+        <span class="checkout-soon">Checkout em breve</span>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container">
+    <div class="megaword reveal">Marca<span class="dot">.</span></div>
+    <div class="footrow"><span class="live"><span class="pulse"></span> tagline (exemplo)</span><span>Vol. 01 &middot; 2026</span></div>
+  </div></footer>
+</div>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  // video preguicoso: troca data-src por src quando entra na tela
+  document.querySelectorAll('video.lazyvid').forEach(function(v){
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){v.src=v.dataset.src;v.play();o.disconnect();}});}).observe(v);
+  });
+  // player com som: o video comeca mudo e o botao ativa o audio
+  var snd=document.getElementById('vsl-sound'),vid=document.getElementById('vsl-video');
+  if(snd&&vid){snd.addEventListener('click',function(){vid.muted=false;vid.currentTime=0;vid.play();snd.classList.add('hide');});}
+})();
+</script>
+</body></html>

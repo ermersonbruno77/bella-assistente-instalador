@@ -1,0 +1,27 @@
+# Crontab de referencia da Bella (instalado para o usuario do servico por install/08-cron.sh).
+# Horarios em UTC (o servidor roda em UTC). Brasilia = UTC-3: converta antes de escolher horario de briefing.
+# Variaveis substituidas na instalacao: @BELLA_HOME@
+BELLA_HOME=@BELLA_HOME@
+
+# Consolida a conversa do Telegram no banco a cada 5 min (historico que o boot le)
+*/5 * * * * @BELLA_HOME@/venv/bin/python @BELLA_HOME@/bot/consolidate-conversations.py >> @BELLA_HOME@/bot/logs/consolidate.log 2>&1
+# Healthcheck: reinicia servico parado
+*/2 * * * * @BELLA_HOME@/bot/healthcheck.sh >/dev/null 2>&1
+# Dispara lembretes vencidos
+* * * * * @BELLA_HOME@/venv/bin/python @BELLA_HOME@/tools/lembretes_check.py >/dev/null 2>&1
+# Cobra promessa vencida e reescreve memory/promessas.md (de hora em hora)
+10 * * * * @BELLA_HOME@/venv/bin/python @BELLA_HOME@/tools/promessas.py sweep >> @BELLA_HOME@/bot/logs/promessas.log 2>&1
+# Backup diario (03:30 UTC)
+30 3 * * * @BELLA_HOME@/tools/backup.sh >> @BELLA_HOME@/bot/logs/backup.log 2>&1
+# Custo diario do time (tokens por agente), 1 linha por dia
+20 3 * * * @BELLA_HOME@/venv/bin/python @BELLA_HOME@/tools/monitors/custo-diario.py >> @BELLA_HOME@/bot/logs/custo-diario.log 2>&1
+# Fichas de agente grandes demais (a cada 2 dias)
+17 12 */2 * * @BELLA_HOME@/venv/bin/python @BELLA_HOME@/tools/monitors/fichas_agentes.py >> @BELLA_HOME@/bot/logs/fichas-agentes.log 2>&1
+# Saude da memoria (banco + busca)
+30 10 * * * @BELLA_HOME@/tools/monitors/saude-memoria.sh >/dev/null 2>&1
+
+# --- OPCIONAIS (descomente se quiser) ---
+# Briefing diario as 08:00 de Brasilia (11:00 UTC): pede a assistente que monte e envie um resumo do dia
+# 0 11 * * * @BELLA_HOME@/tools/inject.sh "[sistema] Briefing diario: monte e envie ao dono um resumo curto do dia (pendencias, lembretes, promessas abertas)."
+# Reinicio diario da sessao (limpa contexto acumulado), 05:00 UTC
+# 0 5 * * * sudo -n systemctl restart bella-agent

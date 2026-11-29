@@ -1,0 +1,17 @@
+[Unit]
+Description=Bella - bot Telegram externo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@BELLA_USER@
+WorkingDirectory=@BELLA_HOME@/bot
+Environment=BELLA_HOME=@BELLA_HOME@
+Environment=PIPER_PYTHON=@BELLA_HOME@/venv/bin/python
+ExecStart=@BELLA_HOME@/venv/bin/python @BELLA_HOME@/bot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

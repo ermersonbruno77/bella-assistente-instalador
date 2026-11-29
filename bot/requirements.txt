@@ -1,0 +1,13 @@
+requests
+fastapi
+uvicorn
+pydantic
+psycopg2-binary
+fastembed
+faster-whisper
+piper-tts
+pdfplumber
+pypdf
+python-docx
+openpyxl
+beautifulsoup4

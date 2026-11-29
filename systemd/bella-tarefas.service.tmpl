@@ -1,0 +1,15 @@
+[Unit]
+Description=Bella - worker da fila de tarefas longas (cgroup proprio)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=@BELLA_USER@
+WorkingDirectory=@BELLA_HOME@
+Environment=BELLA_HOME=@BELLA_HOME@
+ExecStart=@BELLA_HOME@/venv/bin/python @BELLA_HOME@/tools/tarefa_longa.py trabalhar
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+.env
+.secrets/
+*.key
+*.pem
+backups/
+workspace/
+__pycache__/
+*.pyc

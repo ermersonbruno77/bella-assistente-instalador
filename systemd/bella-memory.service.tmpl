@@ -1,0 +1,15 @@
+[Unit]
+Description=Bella - servico de busca semantica (pgvector + fastembed local)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=@BELLA_USER@
+WorkingDirectory=@BELLA_HOME@/bot
+Environment=BELLA_HOME=@BELLA_HOME@
+ExecStart=@BELLA_HOME@/venv/bin/python -m uvicorn memory_api:app --host 127.0.0.1 --port 3007
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
