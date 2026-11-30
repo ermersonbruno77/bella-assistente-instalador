@@ -30,7 +30,7 @@ Leia todas antes de responder. Resultado vazio na primeira vez é normal: diga "
 
 ### Passo 2: busca semântica do tópico atual
 ```bash
-curl -sX POST http://127.0.0.1:3007/search -H 'Content-Type: application/json' -d '{"query":"<TÓPICO>","limit":6}'
+curl -sX POST http://127.0.0.1:{{PORTA}}/search -H 'Content-Type: application/json' -d '{"query":"<TÓPICO>","limit":6}'
 ```
 Pergunta sobre REGRA ou documento: acrescente `"fonte":"memoria"` (sem o filtro, frase de conversa ganha de texto de regra). Número escrito à mão apodrece: para citar volume de tabela, meça (`SELECT relname, n_live_tup FROM pg_stat_user_tables ORDER BY 2 DESC`).
 

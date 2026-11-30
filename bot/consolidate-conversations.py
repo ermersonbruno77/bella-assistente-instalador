@@ -18,7 +18,7 @@ def _env(name):
 
 
 BOT_DIR = HOME / 'bot'
-API = 'http://127.0.0.1:3007/embed'
+API = f"http://127.0.0.1:{_env('MEM_PORT') or '3007'}/embed"
 DSN = _env('DATABASE_URL')
 SESSION = f"telegram:{_env('OWNER_TELEGRAM_ID')}"
 

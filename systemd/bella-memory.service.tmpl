@@ -7,7 +7,8 @@ Type=simple
 User=@BELLA_USER@
 WorkingDirectory=@BELLA_HOME@/bot
 Environment=BELLA_HOME=@BELLA_HOME@
-ExecStart=@BELLA_HOME@/venv/bin/python -m uvicorn memory_api:app --host 127.0.0.1 --port 3007
+Environment=MEM_PORT=@PORTA@
+ExecStart=@BELLA_HOME@/venv/bin/python -m uvicorn memory_api:app --host 127.0.0.1 --port @PORTA@
 Restart=always
 RestartSec=5
 

@@ -15,5 +15,5 @@ read -r -s -p "Cole o token do bot (nao aparece na tela): " TELEGRAM_BOT_TOKEN; 
 valida_token "$TELEGRAM_BOT_TOKEN" || die "o Telegram recusou este token. Copie de novo, inteiro, do BotFather."
 export TELEGRAM_BOT_TOKEN
 FORCE=1 env_set TELEGRAM_BOT_TOKEN
-systemctl restart bella-bot 2>/dev/null || true
+systemctl restart ${BELLA_SLUG}-bot 2>/dev/null || true
 ok "token gravado em $BELLA_HOME/.env (600). Se o bot ainda nao existe como servico, rode: sudo ./install.sh --from 7"

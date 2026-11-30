@@ -19,7 +19,7 @@ MSG
     sudo -u "$BELLA_USER" -H test -s "/home/$BELLA_USER/.claude/.credentials.json" || die "login nao encontrado"
   fi
   # sessao inicial: aceita confianca da pasta e comeca no CLAUDE.md
-  systemctl restart bella-agent bella-vigia
+  systemctl restart ${BELLA_SLUG}-agent ${BELLA_SLUG}-vigia
   say "Aguardando a sessao subir (ate 90 s)..."
   for _ in $(seq 1 30); do sudo -u "$BELLA_USER" tmux has-session -t "$TMUX_SESSION" 2>/dev/null && break; sleep 3; done
   sleep 60
@@ -33,6 +33,6 @@ print(outbox_send('Instalacao concluida. Me mande qualquer mensagem aqui para te
 etapa_verificar() {
   [ "$DRY_RUN" = 1 ] && return 0
   ls "$BELLA_HOME"/bot/sent/sys-*.json >/dev/null 2>&1 || warn "a mensagem de teste ainda nao saiu (veja: tail $BELLA_HOME/bot/logs/bot.log)"
-  systemctl is-active --quiet bella-agent || warn "bella-agent nao esta ativo (journalctl -u bella-agent)"
+  systemctl is-active --quiet ${BELLA_SLUG}-agent || warn "bella-agent nao esta ativo (journalctl -u ${BELLA_SLUG}-agent)"
   say "Teste final, por voce: mande 'oi' ao seu bot no Telegram. A resposta deve chegar em ate 1 minuto."
 }

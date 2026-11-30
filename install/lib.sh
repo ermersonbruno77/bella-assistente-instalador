@@ -70,6 +70,7 @@ coleta_parametros() {
   export BELLA_HOME="${BELLA_HOME:-/opt/${BELLA_SLUG}}"
   export BELLA_USER="${BELLA_USER:-${BELLA_SLUG}}"
   export TMUX_SESSION="${TMUX_SESSION:-${BELLA_SLUG}}"
+  export MEM_PORT="${MEM_PORT:-3007}"
   say "Pasta de instalacao: $BELLA_HOME   Usuario do servico: $BELLA_USER"
 }
 

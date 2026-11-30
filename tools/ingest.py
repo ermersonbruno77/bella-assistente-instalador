@@ -9,7 +9,8 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bella_common import connect
 
-EMBED = 'http://127.0.0.1:3007/embed'
+from bella_common import env as _env
+EMBED = f"http://127.0.0.1:{_env('MEM_PORT', '3007')}/embed"
 TAM, SOBRA = 1200, 150
 
 

@@ -1,12 +1,13 @@
 [Unit]
 Description=Bella - vigia da sessao (segundo plano e reinicio por contexto)
-After=bella-agent.service
+After=@BELLA_SLUG@-agent.service
 
 [Service]
 Type=simple
 User=@BELLA_USER@
 Environment=BELLA_HOME=@BELLA_HOME@
 Environment=TMUX_SESSION=@TMUX_SESSION@
+Environment=BELLA_SLUG=@BELLA_SLUG@
 ExecStart=@BELLA_HOME@/venv/bin/python @BELLA_HOME@/tools/vigia_sessoes.py
 Restart=always
 RestartSec=10

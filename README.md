@@ -50,7 +50,7 @@ O bot é um processo **separado** do Claude: se o Claude reiniciar, nenhuma mens
 ## Ordem de instalação
 
 1. Crie o bot e descubra seu ID: `PASSO-A-PASSO-BOT-TELEGRAM.md`.
-2. Entre no servidor e clone este repositório (`git clone https://github.com/ermersonbruno77/bella-assistente-instalador.git && cd` na pasta).
+2. Entre no servidor e clone este repositório (`git clone {{URL_DO_REPO}} && cd` na pasta).
 3. Rode `sudo ./install.sh --dry-run` para ver o que será feito, depois `sudo ./install.sh`.
    As etapas são numeradas e idempotentes (pode repetir ou retomar com `--from N`):
 

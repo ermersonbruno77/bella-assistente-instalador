@@ -7,8 +7,8 @@ set -a; . "$HOME_DIR/.env"; set +a
 alertas=""
 add() { alertas="$alertas$1\n"; }
 
-curl -s -m 10 -o /dev/null -X POST http://127.0.0.1:3007/search -H 'Content-Type: application/json' \
-  -d '{"query":"teste","limit":1}' || add "servico de busca (porta 3007) nao responde"
+curl -s -m 10 -o /dev/null -X POST http://127.0.0.1:${MEM_PORT:-3007}/search -H 'Content-Type: application/json' \
+  -d '{"query":"teste","limit":1}' || add "servico de busca (porta ${MEM_PORT:-3007}) nao responde"
 n=$(psql "$DATABASE_URL" -tA -c "SELECT count(*) FROM conversation_history WHERE created_at > now() - interval '2 days'" 2>/dev/null || echo erro)
 [ "$n" = "erro" ] && add "banco inacessivel"
 sem=$(psql "$DATABASE_URL" -tA -c "SELECT count(*) FROM conversation_history WHERE embedding IS NULL" 2>/dev/null || echo 0)

@@ -8,6 +8,7 @@ import glob, json, os, re, subprocess, time
 from pathlib import Path
 
 HOME = Path(os.environ.get('BELLA_HOME') or Path(__file__).resolve().parent.parent)
+SLUG = os.environ.get('BELLA_SLUG') or 'bella'
 SESSION = os.environ.get('TMUX_SESSION', 'bella')
 LIMITE_CTX = int(os.environ.get('VIGIA_LIMITE_CTX', '300000'))
 BG_APOS_S, CHECA_CTX_S, INTERVALO_REINICIO_S = 75, 600, 2 * 3600
@@ -90,7 +91,7 @@ def passo():
     if arq and contexto(cauda) > LIMITE_CTX and time.time() - st['ult_reinicio'] > INTERVALO_REINICIO_S and livre(arq):
         log(f'contexto {contexto(cauda)} acima do limite, reiniciando sessao')
         st['ult_reinicio'] = time.time()
-        sh('sudo -n systemctl restart bella-agent')
+        sh(f'sudo -n systemctl restart {SLUG}-agent')
 
 
 if __name__ == '__main__':

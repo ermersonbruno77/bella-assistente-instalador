@@ -59,7 +59,7 @@ Mostre uma tabela com: IP, usuário, modo (A/B), nome do bot, ID do Telegram, no
 **Obter o código.** No servidor, como o usuário normal (não precisa ser root para clonar):
 ```bash
 sudo apt-get update -y && sudo apt-get install -y git
-git clone https://github.com/ermersonbruno77/bella-assistente-instalador.git bella-instalador && cd bella-instalador
+git clone {{URL_DO_REPO}} bella-instalador && cd bella-instalador
 ```
 Verificação: `ls install.sh install/ bot/ tools/ claude/ templates/` mostra tudo.
 
@@ -153,3 +153,18 @@ Entregue à pessoa, em poucas linhas:
 - o módulo opcional **Maestro** (`maestro/README.md`) e os **MCPs** opcionais (`docs/MCP-OPCIONAIS.md`) para depois.
 
 Lembre-se: **nada de credencial em arquivo versionado nem em `/tmp`**. Se você criou algum arquivo temporário durante a instalação, apague-o e confirme.
+
+## 6. Segunda instalação na MESMA VPS (outra pessoa, outro bot)
+
+Cada instância é independente: usuário Linux, pasta, banco, serviços, porta de busca, bot do Telegram e login do Claude próprios. O que muda em relação ao fluxo normal:
+
+1. **Antes de tudo, não mexa na instância que já existe.** Rode `systemctl list-units 'bella*' '*-bot.service' --no-pager`, `ls /opt` e `ss -tlnp | grep -E '300[0-9]'` para ver quais nomes e portas já estão em uso, e mostre à pessoa em linguagem simples.
+2. Pergunte, um por vez, além dos parâmetros normais (nome, ID do Telegram, nome da assistente, token do bot **novo**, idioma, fuso):
+   - **Apelido curto da instalação** (`BELLA_SLUG`): minúsculas, sem espaço, diferente de todos os já usados (ex.: `nay`). Ele vira o usuário Linux, a pasta `/opt/<apelido>`, o banco `<apelido>_memory` e o prefixo dos serviços (`<apelido>-bot`, `<apelido>-memory`...).
+   - **Porta da busca** (`MEM_PORT`): a primeira instância usa 3007; use a próxima livre (3008, 3009...), conferida com `ss`.
+   - Cada instância precisa de **um bot do Telegram próprio** (um token não pode ser usado em duas).
+3. Exporte junto com os demais: `export BELLA_SLUG=<apelido> MEM_PORT=<porta>` e rode as etapas normalmente (`sudo -E ./install.sh --yes --token-depois --only N`). Pode pular a etapa 1 (pacotes do sistema já estão instalados) e use o **mesmo clone do repositório**.
+4. Todas as verificações trocam `bella-` pelo apelido e `3007` pela porta escolhida (ex.: `curl -s http://127.0.0.1:3008/health`, `systemctl is-active <apelido>-bot`).
+5. O login do Claude (etapa 9) é feito **com o usuário novo** (`sudo -u <apelido> -H claude`), numa conta Claude da própria pessoa.
+6. Ao final, confirme que a instância antiga continua ativa (`systemctl is-active` dos serviços dela) e que o bot dela ainda responde. **Nunca** reinicie, edite ou apague nada da instância existente.
+
